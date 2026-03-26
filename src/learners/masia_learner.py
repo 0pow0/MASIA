@@ -72,6 +72,9 @@ class MASIALearner:
         # Ablation: Skip anchor loss in phase 3
         self.skip_anchor = getattr(args, 'skip_anchor', False)
 
+        # Ablation: Sparsity norm type ("l1" or "l2")
+        self.sparsity_norm = getattr(args, 'sparsity_norm', 'l1')
+
         device = "cuda" if args.use_cuda else "cpu"
         if self.args.standardise_returns:
             self.ret_ms = RunningMeanStd(shape=(self.n_agents,), device=device)
@@ -423,6 +426,13 @@ class MASIALearner:
 
             self.log_stats_t = t_env
 
+    def _compute_message_norm(self, messages):
+        """Compute message norm based on configured sparsity_norm type."""
+        if self.sparsity_norm == "l2":
+            return messages.pow(2).sum(dim=-1).sqrt()
+        else:  # default: l1
+            return messages.abs().sum(dim=-1)
+
     def unlearn_train_and_update(self, batch: EpisodeBatch, t_env: int, episode_num: int):
         """
         Phase 3: Value-Conditional Unlearning.
@@ -491,7 +501,7 @@ class MASIALearner:
         # Step 6: Compute Sparsity Loss: L_sparse = ReLU(D_it) * ||m_it||_1
         # ReLU(D) is positive when v_hat < T (low-value messages)
         relu_deficit = F.relu(deficit)  # [bs, seq_len-1, n_agents]
-        message_l1_norm = messages.abs().sum(dim=-1)  # [bs, seq_len-1, n_agents]
+        message_l1_norm = self._compute_message_norm(messages)  # [bs, seq_len-1, n_agents]
         sparsity_loss_per_agent = relu_deficit.detach() * message_l1_norm  # [bs, seq_len-1, n_agents]
 
         # Apply mask and compute mean sparsity loss
@@ -561,7 +571,7 @@ class MASIALearner:
                 self.logger.log_stat("avg_v_hat", avg_v_hat.item(), t_env)
                 self.logger.log_stat("avg_deficit", avg_deficit.item(), t_env)
                 self.logger.log_stat("avg_relu_deficit", avg_relu_deficit.item(), t_env)
-                self.logger.log_stat("avg_message_l1_norm", avg_msg_norm.item(), t_env)
+                self.logger.log_stat("avg_message_{}_norm".format(self.sparsity_norm), avg_msg_norm.item(), t_env)
                 self.logger.log_stat("pct_low_value_msgs", pct_low_value.item(), t_env)
 
             # Three-phase training logging
@@ -612,7 +622,7 @@ class MASIALearner:
 
         # Step 2: Compute pure L1 norm loss (no value-weighting)
         mask_expanded = mask.expand(-1, -1, n_agents)  # [bs, seq_len-1, n_agents]
-        message_l1_norm = messages.abs().sum(dim=-1)  # [bs, seq_len-1, n_agents]
+        message_l1_norm = self._compute_message_norm(messages)  # [bs, seq_len-1, n_agents]
         l1_loss = (message_l1_norm * mask_expanded).sum() / mask_expanded.sum()
 
         # Step 3: Compute Anchoring Loss: L_anchor = ||q_base - q_curr||^2 (unless skip_anchor ablation)
@@ -669,7 +679,7 @@ class MASIALearner:
             # Log message norm statistics
             if mask_expanded.sum() > 0:
                 avg_msg_norm = (message_l1_norm * mask_expanded).sum() / mask_expanded.sum()
-                self.logger.log_stat("avg_message_l1_norm", avg_msg_norm.item(), t_env)
+                self.logger.log_stat("avg_message_{}_norm".format(self.sparsity_norm), avg_msg_norm.item(), t_env)
 
             # Three-phase training logging
             self.logger.log_stat("training_phase", self.current_phase, t_env)
