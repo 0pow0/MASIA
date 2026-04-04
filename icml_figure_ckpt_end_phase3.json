@@ -1,0 +1,112 @@
+{
+  "smac_MMM2": {
+    "MUTE(ours)": "01-17-2026/extend_mute_sc2_MMM2_nodrop/1852/seed_",
+    "phase3_ckpt": {
+      "0": "results/models/sc2/MMM2/masia_NoRemark/masia_seed0_MMM2_2026-01-18_17:44:05.863551/4000400",
+      "1": "results/models/sc2/MMM2/masia_NoRemark/masia_seed1_MMM2_2026-01-18_18:09:07.446291/4000487",
+      "2": "results/models/sc2/MMM2/masia_NoRemark/masia_seed2_MMM2_2026-01-18_18:12:29.857618/4000545",
+      "3407": "results/models/sc2/MMM2/masia_NoRemark/masia_seed3407_MMM2_2026-01-18_17:35:19.845866/4000507",
+      "42": "results/models/sc2/MMM2/masia_NoRemark/masia_seed42_MMM2_2026-01-18_16:52:34.796042/4000663"
+    }
+  },
+  "smac_corridor": {
+    "MUTE(ours)": "01-16-2026/Place_mute_sc2_corridor_nodrop/1406/seed_",
+    "phase3_ckpt": {
+      "0": "results/models/sc2/corridor/masia_NoRemark/masia_seed0_corridor_2026-01-16_18:55:06.641997/5001540",
+      "1": "results/models/sc2/corridor/masia_NoRemark/masia_seed1_corridor_2026-01-16_19:14:14.778320/8001748",
+      "2": "results/models/sc2/corridor/masia_NoRemark/masia_seed2_corridor_2026-01-16_19:39:36.015166/7802536",
+      "3407": "results/models/sc2/corridor/masia_NoRemark/masia_seed3407_corridor_2026-01-16_18:41:48.381486/7602040",
+      "42": "results/models/sc2/corridor/masia_NoRemark/masia_seed42_corridor_2026-01-16_18:11:08.783731/5601384"
+    }
+  },
+  "smac_1o_10b_vs_1r": {
+    "MUTE(ours)": "01-16-2026/Place_mute_sc2_1o_10b_vs_1r_nodrop/1406/seed_",
+    "phase3_ckpt": {
+      "0": "results/models/sc2/1o_10b_vs_1r/masia_NoRemark/masia_seed0_1o_10b_vs_1r_2026-01-16_16:30:00.254175/5200696",
+      "1": "results/models/sc2/1o_10b_vs_1r/masia_NoRemark/masia_seed1_1o_10b_vs_1r_2026-01-16_16:31:42.683872/5200562",
+      "2": "results/models/sc2/1o_10b_vs_1r/masia_NoRemark/masia_seed2_1o_10b_vs_1r_2026-01-16_17:17:51.739264/4600450",
+      "3407": "results/models/sc2/1o_10b_vs_1r/masia_NoRemark/masia_seed3407_1o_10b_vs_1r_2026-01-16_16:17:27.180099/3000305",
+      "42": "results/models/sc2/1o_10b_vs_1r/masia_NoRemark/masia_seed42_1o_10b_vs_1r_2026-01-16_16:14:23.214481/5400623"
+    }
+  },
+  "smac_1o_2r_vs_4r": {
+    "MUTE(ours)": "01-16-2026/Place_mute_sc2_1o_2r_vs_4r_nodrop/1406/seed_",
+    "phase3_ckpt": {
+      "0": "results/models/sc2/1o_2r_vs_4r/masia_NoRemark/masia_seed0_1o_2r_vs_4r_2026-01-17_01:42:02.031495/10001072",
+      "1": "results/models/sc2/1o_2r_vs_4r/masia_NoRemark/masia_seed1_1o_2r_vs_4r_2026-01-17_01:42:50.434620/10001086",
+      "2": "results/models/sc2/1o_2r_vs_4r/masia_NoRemark/masia_seed2_1o_2r_vs_4r_2026-01-17_01:42:46.270840/10200999",
+      "3407": "results/models/sc2/1o_2r_vs_4r/masia_NoRemark/masia_seed3407_1o_2r_vs_4r_2026-01-16_23:16:10.363085/11801331",
+      "42": "results/models/sc2/1o_2r_vs_4r/masia_NoRemark/masia_seed42_1o_2r_vs_4r_2026-01-16_21:51:43.280793/8800903"
+    }
+  },
+  "hallway": {
+    "MUTE(ours)": "01-17-2026/extend_mute_hallway_nodrop/1852/seed_",
+    "phase3_ckpt": {
+      "0": "results/models/hallway/hallway-4x6x8x10-4p/masia_NoRemark/masia_seed0_hallway-4x6x8x10-4p_2026-01-18_04:03:22.414208/4000085",
+      "1": "results/models/hallway/hallway-4x6x8x10-4p/masia_NoRemark/masia_seed1_hallway-4x6x8x10-4p_2026-01-18_04:05:27.449554/4000143",
+      "2": "results/models/hallway/hallway-4x6x8x10-4p/masia_NoRemark/masia_seed2_hallway-4x6x8x10-4p_2026-01-18_04:06:50.067308/4000085",
+      "3407": "results/models/hallway/hallway-4x6x8x10-4p/masia_NoRemark/masia_seed3407_hallway-4x6x8x10-4p_2026-01-18_03:48:33.799178/4000095",
+      "42": "results/models/hallway/hallway-4x6x8x10-4p/masia_NoRemark/masia_seed42_hallway-4x6x8x10-4p_2026-01-18_03:39:07.391279/4000105"
+    }
+  },
+  "hallway_group": {
+    "MUTE(ours)": "01-17-2026/extend_mute_hallway_group_nodrop/1852/seed_",
+    "phase3_ckpt": {
+      "0": "results/models/hallway_group/hallway-3x5x7x4x6x8x10-0x0x0x1x1x1x1-7p/masia_NoRemark/masia_seed0_hallway-3x5x7x4x6x8x10-0x0x0x1x1x1x1-7p_2026-01-18_10:03:18.628951/4000188",
+      "1": "results/models/hallway_group/hallway-3x5x7x4x6x8x10-0x0x0x1x1x1x1-7p/masia_NoRemark/masia_seed1_hallway-3x5x7x4x6x8x10-0x0x0x1x1x1x1-7p_2026-01-18_10:07:40.676258/4000156",
+      "2": "results/models/hallway_group/hallway-3x5x7x4x6x8x10-0x0x0x1x1x1x1-7p/masia_NoRemark/masia_seed2_hallway-3x5x7x4x6x8x10-0x0x0x1x1x1x1-7p_2026-01-18_10:07:59.800760/4000191",
+      "3407": "results/models/hallway_group/hallway-3x5x7x4x6x8x10-0x0x0x1x1x1x1-7p/masia_NoRemark/masia_seed3407_hallway-3x5x7x4x6x8x10-0x0x0x1x1x1x1-7p_2026-01-18_09:54:02.514616/4000163",
+      "42": "results/models/hallway_group/hallway-3x5x7x4x6x8x10-0x0x0x1x1x1x1-7p/masia_NoRemark/masia_seed42_hallway-3x5x7x4x6x8x10-0x0x0x1x1x1x1-7p_2026-01-18_08:52:23.161906/4000184"
+    }
+  },
+  "zerg_10_vs_10": {
+    "MUTE(ours)": "01-22-2026/extend_mute_sc2_zerg_10_vs_10_nodrop/0019/seed_",
+    "phase3_ckpt": {
+      "0": "results/models/sc2v2/10gen_zerg/masia_NoRemark/masia_seed0_10gen_zerg_2026-01-22_01:39:59.881706/4000398",
+      "1": "results/models/sc2v2/10gen_zerg/masia_NoRemark/masia_seed1_10gen_zerg_2026-01-22_02:02:51.270923/4000431",
+      "2": "results/models/sc2v2/10gen_zerg/masia_NoRemark/masia_seed2_10gen_zerg_2026-01-22_02:03:45.554534/4000352",
+      "3407": "results/models/sc2v2/10gen_zerg/masia_NoRemark/masia_seed3407_10gen_zerg_2026-01-22_01:39:33.229287/4000457",
+      "42": "results/models/sc2v2/10gen_zerg/masia_NoRemark/masia_seed42_10gen_zerg_2026-01-22_00:53:11.860098/4000376"
+    }
+  },
+  "tj": {
+    "MUTE(ours)": "01-23-2026/extend_mute_traffic_junction_nodrop/0248/seed_",
+    "phase3_ckpt": {
+      "0": "results/models/traffic_junction/traffic_junction-10p-14d-0v-medium/masia_NoRemark/masia_seed0_traffic_junction-10p-14d-0v-medium_2026-01-23_09:28:32.805661/4000040",
+      "1": "results/models/traffic_junction/traffic_junction-10p-14d-0v-medium/masia_NoRemark/masia_seed1_traffic_junction-10p-14d-0v-medium_2026-01-23_10:08:28.279315/4000040",
+      "2": "results/models/traffic_junction/traffic_junction-10p-14d-0v-medium/masia_NoRemark/masia_seed2_traffic_junction-10p-14d-0v-medium_2026-01-23_10:44:29.698137/4000040",
+      "3407": "results/models/traffic_junction/traffic_junction-10p-14d-0v-medium/masia_NoRemark/masia_seed3407_traffic_junction-10p-14d-0v-medium_2026-01-23_09:24:18.247960/4000040",
+      "42": "results/models/traffic_junction/traffic_junction-10p-14d-0v-medium/masia_NoRemark/masia_seed42_traffic_junction-10p-14d-0v-medium_2026-01-23_07:20:46.796476/4000040"
+    }
+  },
+  "tj_hard": {
+    "MUTE(ours)": "01-23-2026/extend_mute_traffic_junction_hard_nodrop/0248/seed_",
+    "phase3_ckpt": {
+      "0": "results/models/traffic_junction/traffic_junction-20p-18d-0v-hard/masia_NoRemark/masia_seed0_traffic_junction-20p-18d-0v-hard_2026-01-23_05:23:44.583091/4000080",
+      "1": "results/models/traffic_junction/traffic_junction-20p-18d-0v-hard/masia_NoRemark/masia_seed1_traffic_junction-20p-18d-0v-hard_2026-01-23_05:53:47.690212/4000080",
+      "2": "results/models/traffic_junction/traffic_junction-20p-18d-0v-hard/masia_NoRemark/masia_seed2_traffic_junction-20p-18d-0v-hard_2026-01-23_07:16:36.588579/4000080",
+      "3407": "results/models/traffic_junction/traffic_junction-20p-18d-0v-hard/masia_NoRemark/masia_seed3407_traffic_junction-20p-18d-0v-hard_2026-01-23_05:07:06.545078/4000080",
+      "42": "results/models/traffic_junction/traffic_junction-20p-18d-0v-hard/masia_NoRemark/masia_seed42_traffic_junction-20p-18d-0v-hard_2026-01-23_04:39:00.545466/4000080"
+    }
+  },
+  "protoss_5_vs_5": {
+    "MUTE(ours)": "01-22-2026/extend_mute_sc2_protoss_5_vs_5_nodrop/0019/seed_",
+    "phase3_ckpt": {
+      "0": "results/models/sc2v2/10gen_protoss/masia_NoRemark/masia_seed0_10gen_protoss_2026-01-22_06:38:48.060429/4000555",
+      "1": "results/models/sc2v2/10gen_protoss/masia_NoRemark/masia_seed1_10gen_protoss_2026-01-22_08:13:12.775743/4000720",
+      "2": "results/models/sc2v2/10gen_protoss/masia_NoRemark/masia_seed2_10gen_protoss_2026-01-22_09:08:25.172242/4000697",
+      "3407": "results/models/sc2v2/10gen_protoss/masia_NoRemark/masia_seed3407_10gen_protoss_2026-01-22_02:24:10.626240/4000784",
+      "42": "results/models/sc2v2/10gen_protoss/masia_NoRemark/masia_seed42_10gen_protoss_2026-01-22_02:15:44.273055/4000658"
+    }
+  },
+  "terran_10_vs_10": {
+    "MUTE(ours)": "01-22-2026/extend_mute_sc2_terran_10_vs_10_nodrop/0019/seed_",
+    "phase3_ckpt": {
+      "0": "results/models/sc2v2/10gen_terran/masia_NoRemark/masia_seed0_10gen_terran_2026-01-22_11:01:44.339174/4000761",
+      "1": "results/models/sc2v2/10gen_terran/masia_NoRemark/masia_seed1_10gen_terran_2026-01-22_11:15:06.956902/4001115",
+      "2": "results/models/sc2v2/10gen_terran/masia_NoRemark/masia_seed2_10gen_terran_2026-01-22_11:16:54.638930/4000645",
+      "3407": "results/models/sc2v2/10gen_terran/masia_NoRemark/masia_seed3407_10gen_terran_2026-01-22_09:30:28.727159/4000654",
+      "42": "results/models/sc2v2/10gen_terran/masia_NoRemark/masia_seed42_10gen_terran_2026-01-22_09:27:19.409915/4000628"
+    }
+  }
+}

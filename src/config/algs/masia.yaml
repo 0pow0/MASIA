@@ -75,6 +75,7 @@ repr_coef: 1
 
 # config about encoder testing/visualization
 test_encoder: False
+test_qtot_diff: False
 
 name: "masia"
 

@@ -1,0 +1,114 @@
+{
+  "ENV_PREFIXES": {
+    "smac_MMM2": {
+      "IC3Net": "01-17-2026/ic3net_smac_MMM2/1838/seed_",
+      "TarMAC": "01-24-2026/tarmac_smac_MMM2/1535/seed_",
+      "MAIC": "01-17-2026/maic_sc2_MMM2/1824/seed_",
+      "QMIX": "01-17-2026/extend_qmix_sc2_MMM2/1822/seed_",
+      "MASIA": "01-17-2026/extend_masia_sc2_MMM2/1817/seed_",
+      "MAPPO": "01-20-2026/mappo_sc2_MMM2/2314/seed_",
+      "SMS": "01-20-2026/sms_sc2_MMM2/2356/seed_",
+      "MUTE(ours)": "01-17-2026/extend_mute_sc2_MMM2_nodrop/1852/seed_"
+    },
+    "smac_corridor": {
+      "IC3Net": "01-17-2026/ic3net_smac_corridor/1838/seed_",
+      "TarMAC": "01-24-2026/tarmac_smac_corridor/1535/seed_",
+      "MAIC": "01-17-2026/maic_sc2_corridor/1824/seed_",
+      "QMIX": "01-17-2026/extend_qmix_sc2_corridor/1822/seed_",
+      "MASIA": "01-17-2026/extend_masia_sc2_corridor/1817/seed_",
+      "MAPPO": "01-20-2026/mappo_sc2_corridor/2314/seed_",
+      "SMS": "01-20-2026/sms_sc2_corridor/2356/seed_",
+      "MUTE(ours)": "01-16-2026/Place_mute_sc2_corridor_nodrop/1406/seed_"
+    },
+    "smac_1o_10b_vs_1r": {
+      "IC3Net": "01-17-2026/ic3net_smac_1o_10b_vs_1r/1838/seed_",
+      "TarMAC": "01-24-2026/tarmac_smac_1o_10b_vs_1r/0025/seed_",
+      "MAIC": "01-17-2026/maic_sc2_1o_10b_vs_1r/1824/seed_",
+      "QMIX": "01-17-2026/extend_qmix_sc2_1o_10b_vs_1r/1822/seed_",
+      "MASIA": "01-17-2026/extend_masia_sc2_1o_10b_vs_1r/1817/seed_",
+      "MAPPO": "01-20-2026/mappo_sc2_1o_10b_vs_1r/2314/seed_",
+      "SMS": "01-20-2026/sms_sc2_1o_10b_vs_1r/2356/seed_",
+      "MUTE(ours)": "01-16-2026/Place_mute_sc2_1o_10b_vs_1r_nodrop/1406/seed_"
+    },
+    "smac_1o_2r_vs_4r": {
+      "IC3Net": "01-17-2026/ic3net_smac_1o_2r_vs_4r/1838/seed_",
+      "TarMAC": "01-24-2026/tarmac_smac_1o_2r_vs_4r/0025/seed_",
+      "MAIC": "01-17-2026/maic_sc2_1o_2r_vs_4r/1824/seed_",
+      "QMIX": "01-15-2026/Place_qmix_sc2_1o_2r_vs_4r/1150/plot/seed_",
+      "MASIA": "01-15-2026/Place_masia_sc2_1o_2r_vs_4r/1545/seed_",
+      "MAPPO": "01-20-2026/mappo_sc2_1o_2r_vs_4r/2314/seed_",
+      "SMS": "01-20-2026/sms_sc2_1o_2r_vs_4r/2356/seed_",
+      "MUTE(ours)": "01-16-2026/Place_mute_sc2_1o_2r_vs_4r_nodrop/1406/seed_"
+    },
+    "hallway": {
+      "IC3Net": "01-17-2026/ic3net_hallway/1838/seed_",
+      "TarMAC": "01-24-2026/tarmac_hallway/0025/seed_",
+      "MAIC": "01-17-2026/maic_hallway/1824/seed_",
+      "QMIX": "01-15-2026/Place_qmix_hallway/1150/plot/seed_",
+      "MASIA": "01-17-2026/extend_masia_hallway/1817/seed_",
+      "MAPPO": "01-20-2026/mappo_hallway/2314/seed_",
+      "SMS": "01-20-2026/sms_hallway/2356/seed_",
+      "MUTE(ours)": "01-17-2026/extend_mute_hallway_nodrop/1852/seed_"
+    },
+    "hallway_group": {
+      "IC3Net": "01-17-2026/ic3net_hallway_group/1838/seed_",
+      "TarMAC": "01-24-2026/tarmac_hallway_group/0025/seed_",
+      "MAIC": "01-17-2026/maic_hallway_group/1824/seed_",
+      "QMIX": "01-17-2026/extend_qmix_hallway_group/1822/seed_",
+      "MASIA": "01-17-2026/extend_masia_hallway_group/1817/seed_",
+      "MAPPO": "01-20-2026/mappo_hallway_group/2314/seed_",
+      "SMS": "01-20-2026/sms_hallway_group/2356/seed_",
+      "MUTE(ours)": "01-17-2026/extend_mute_hallway_group_nodrop/1852/seed_"
+    },
+    "zerg_10_vs_10": {
+      "IC3Net": "01-23-2026/ic3net_zerg_10_vs_10/0013/seed_",
+      "TarMAC": "01-24-2026/tarmac_smacv2_zerg_10_vs_10/0025/seed_",
+      "MAIC": "01-21-2026/maic_zerg_10_vs_10/0024/seed_",
+      "QMIX": "01-20-2026/extend_qmix_sc2_zerg_10_vs_10/2359/seed_",
+      "MASIA": "01-21-2026/extend_masia_sc2_zerg_10_vs_10/0000/seed_",
+      "MAPPO": "01-21-2026/extend_mappo_sc2_zerg_10_vs_10/0006/seed_",
+      "SMS": "01-22-2026/sms_zerg_10_vs_10/0024/seed_",
+      "MUTE(ours)": "01-22-2026/extend_mute_sc2_zerg_10_vs_10_nodrop/0019/seed_"
+    },
+    "tj": {
+      "IC3Net": "01-25-2026/ic3net_tj_medium/1521/seed_",
+      "TarMAC": "01-26-2026/tarmac_tj_medium/1405/seed_",
+      "MAIC": "01-24-2026/maic_traffic_junction_medium/0034/seed_",
+      "QMIX": "01-23-2026/extend_qmix_traffic_junction/0250/seed_",
+      "MASIA": "01-23-2026/extend_masia_traffic_junction/0249/seed_",
+      "MAPPO": "01-24-2026/extend_mappo_traffic_junction/1944/seed_",
+      "SMS": "01-26-2026/sms_traffic_junction_medium/0307/seed_",
+      "MUTE(ours)": "01-23-2026/extend_mute_traffic_junction_nodrop/0248/seed_"
+    },
+    "tj_hard": {
+      "IC3Net": "01-25-2026/ic3net_tj_hard/1521/seed_",
+      "TarMAC": "01-26-2026/tarmac_tj_hard/1405/seed_",
+      "MAIC": "01-24-2026/maic_traffic_junction_hard/0034/seed_",
+      "QMIX": "01-23-2026/extend_qmix_traffic_junction_hard/0250/seed_",
+      "MASIA": "01-23-2026/extend_masia_traffic_junction_hard/0249/seed_",
+      "MAPPO": "01-24-2026/extend_mappo_traffic_junction_hard/1944/seed_",
+      "SMS": "01-26-2026/sms_traffic_junction_hard/0307/seed_",
+      "MUTE(ours)": "01-23-2026/extend_mute_traffic_junction_hard_nodrop/0248/seed_"
+    },
+    "protoss_5_vs_5": {
+      "IC3Net": "01-23-2026/ic3net_protoss_5_vs_5/0013/seed_",
+      "TarMAC": "01-24-2026/tarmac_smacv2_protoss_5_vs_5/0025/seed_",
+      "MAIC": "01-21-2026/maic_protoss_5_vs_5/0024/seed_",
+      "QMIX": "01-20-2026/extend_qmix_sc2_protoss_5_vs_5/2359/seed_",
+      "MASIA": "01-21-2026/extend_masia_sc2_protoss_5_vs_5/0000/seed_",
+      "MAPPO": "01-21-2026/extend_mappo_sc2_protoss_5_vs_5/0006/seed_",
+      "SMS": "01-22-2026/sms_protoss_5_vs_5/0024/seed_",
+      "MUTE(ours)": "01-22-2026/extend_mute_sc2_protoss_5_vs_5_nodrop/0019/seed_"
+    },
+    "terran_10_vs_10": {
+      "IC3Net": "01-23-2026/ic3net_terran_10_vs_10/0013/seed_",
+      "TarMAC": "01-24-2026/tarmac_smacv2_terran_10_vs_10/0025/seed_",
+      "MAIC": "01-21-2026/maic_terran_10_vs_10/0024/seed_",
+      "QMIX": "01-20-2026/extend_qmix_sc2_terran_10_vs_10/2359/seed_",
+      "MASIA": "01-21-2026/extend_masia_sc2_terran_10_vs_10/0000/seed_",
+      "MAPPO": "01-21-2026/extend_mappo_sc2_terran_10_vs_10/0006/seed_",
+      "SMS": "01-22-2026/sms_terran_10_vs_10/0024/seed_",
+      "MUTE(ours)": "01-22-2026/extend_mute_sc2_terran_10_vs_10_nodrop/0019/seed_"
+    }
+  }
+}

@@ -140,6 +140,13 @@ def msra_run(_run, _config, _log):
         os.makedirs(result_save_direc, exist_ok=True)
         args.encoder_result_direc = result_save_direc
 
+    if getattr(args, 'test_qtot_diff', False):
+        qtot_diff_direc = os.path.join(
+            dirname(dirname(abspath(__file__))), "results", "qtot_diff_logs", args.env, map_name, f"{_config['name']}_{remark_str}",
+        )
+        os.makedirs(qtot_diff_direc, exist_ok=True)
+        args.qtot_diff_result_direc = qtot_diff_direc
+
     # sacred is on by default
     logger.setup_sacred(_run)
 
@@ -177,6 +184,22 @@ def evaluate_sequential(args, runner):
     if args.save_replay:
         runner.save_replay()
 
+    runner.close_env()
+
+
+def evaluate_qtot_diff(args, runner, buffer, learner):
+    for _ in range(args.test_nepisode):
+        episode_batch = runner.run(test_mode=True)
+        buffer.insert_episode_batch(episode_batch)
+
+    episode_sample = buffer.sample(args.test_nepisode)
+    max_ep_t = episode_sample.max_t_filled()
+    episode_sample = episode_sample[:, :max_ep_t]
+
+    if episode_sample.device != args.device:
+        episode_sample.to(args.device)
+
+    learner.test_qtot_diff(episode_sample)
     runner.close_env()
 
 
@@ -304,8 +327,12 @@ def run_sequential(args, logger):
             if args.test_encoder:
                 evaluate_encoder(args, runner, buffer, learner)
                 logger.console_logger.info("Finished Encoder Evaluation")
-                return 
-            else: 
+                return
+            elif getattr(args, 'test_qtot_diff', False):
+                evaluate_qtot_diff(args, runner, buffer, learner)
+                logger.console_logger.info("Finished Q_tot Diff Evaluation")
+                return
+            else:
                 evaluate_sequential(args, runner)
                 logger.log_stat("episode", runner.t_env, runner.t_env)
                 logger.print_recent_stats()

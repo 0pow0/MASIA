@@ -947,6 +947,72 @@ class MASIALearner:
         }
         th.save(encoder_result, os.path.join(self.args.encoder_result_direc, "result.pth"))
 
+    def test_qtot_diff(self, batch: EpisodeBatch):
+        """Test-only: compute Q_tot_base - Q_tot_curr for chosen actions and save to file."""
+        actions = batch["actions"][:, :-1]
+        terminated = batch["terminated"][:, :-1].float()
+        mask = batch["filled"][:, :-1].float()
+        mask[:, 1:] = mask[:, 1:] * (1 - terminated[:, :-1])
+        states = batch["state"][:, :-1]
+
+        bs = batch.batch_size
+        max_seq_length = batch.max_seq_length
+
+        with th.no_grad():
+            # Q_base from frozen MAC
+            mac_out_base = []
+            self.frozen_mac.init_hidden(bs)
+            for t in range(max_seq_length - 1):
+                state_repr_t = self.frozen_mac.enc_forward(batch, t=t, silence_mask=None)
+                agent_outs = self.frozen_mac.rl_forward(batch, state_repr_t, t=t)
+                mac_out_base.append(agent_outs)
+            mac_out_base = th.stack(mac_out_base, dim=1)
+            q_base = th.gather(mac_out_base, dim=3, index=actions).squeeze(3)
+
+            # Q_curr from current MAC
+            mac_out_curr = []
+            self.mac.init_hidden(bs)
+            for t in range(max_seq_length - 1):
+                state_repr_t = self.mac.enc_forward(batch, t=t, silence_mask=None)
+                agent_outs = self.mac.rl_forward(batch, state_repr_t, t=t)
+                mac_out_curr.append(agent_outs)
+            mac_out_curr = th.stack(mac_out_curr, dim=1)
+            q_curr = th.gather(mac_out_curr, dim=3, index=actions).squeeze(3)
+
+            # Mix to get Q_tot
+            if self.frozen_mixer is not None and self.mixer is not None:
+                q_tot_base = self.frozen_mixer(q_base, states)
+                q_tot_curr = self.mixer(q_curr, states)
+            else:
+                q_tot_base = q_base.sum(dim=-1, keepdim=True)
+                q_tot_curr = q_curr.sum(dim=-1, keepdim=True)
+
+            diff = q_tot_base - q_tot_curr  # [bs, seq_len-1, 1]
+
+            # Compute masked stats
+            mask_1d = mask[:, :, 0:1] if mask.dim() == 3 else mask.unsqueeze(-1)
+            mask_for_diff = mask_1d.expand_as(diff)
+            valid = mask_for_diff.sum()
+            mean_diff = (diff * mask_for_diff).sum() / valid
+            std_diff = th.sqrt(((diff - mean_diff) ** 2 * mask_for_diff).sum() / valid)
+
+        result = {
+            "q_base": q_base.cpu(),
+            "q_curr": q_curr.cpu(),
+            "q_tot_base": q_tot_base.cpu(),
+            "q_tot_curr": q_tot_curr.cpu(),
+            "diff": diff.cpu(),
+            "mask": mask.cpu(),
+            "mean_diff": mean_diff.item(),
+            "std_diff": std_diff.item(),
+        }
+        save_path = os.path.join(self.args.qtot_diff_result_direc, "qtot_diff.pth")
+        th.save(result, save_path)
+        self.logger.console_logger.info(
+            f"Q_tot_base - Q_tot_curr: mean={mean_diff.item():.4f}, std={std_diff.item():.4f}"
+        )
+        self.logger.console_logger.info(f"Saved Q_tot diff results to: {save_path}")
+
     def _update_targets_hard(self):
         # not quite good, but don't have bad effect
         self.target_mac.load_state(self.mac)
